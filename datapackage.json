@@ -180,7 +180,11 @@
         "height": 400,
         "marginLeft": 56,
         "x": {
-          "tickFormat": "d"
+          "tickFormat": "d",
+          "domain": [
+            2001,
+            2031
+          ]
         },
         "y": {
           "grid": true,
@@ -559,9 +563,9 @@
             "x": "year",
             "y": "v",
             "text": "label",
-            "dy": -12,
-            "dx": -4,
-            "textAnchor": "end"
+            "dy": 14,
+            "dx": 8,
+            "textAnchor": "start"
           },
           {
             "type": "text",

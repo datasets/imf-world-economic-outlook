@@ -1,0 +1,47 @@
+# Re-fetches the IMF World Economic Outlook headline indicators (IMF DataMapper API) and
+# rebuilds data/*.csv. The IMF publishes the WEO in April and October; this runs on the
+# 20th of April, May, October and November (UTC), about 10 requests each time, to respect
+# the IMF's ban on automated bulk download. When the data changed it pushes a review branch
+# and opens an issue instead of committing to main (README and view text quote the vintage).
+# If the IMF blocks the runner (HTTP 403) the fetch fails loudly and nothing is pushed.
+name: update
+on:
+  schedule:
+    - cron: "17 6 20 4,5,10,11 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch IMF indicators (DataMapper API)
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: If the data changed, push a review branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          vintage="$(sed -n '2p' data/weo-by-country.csv | cut -d, -f4)"
+          branch="refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/ archive/
+          git commit -m "Rebuild from IMF WEO $vintage"
+          git push origin "$branch"
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "New IMF WEO data (vintage $vintage) on $branch" --body "The refresh found changed IMF data and pushed it to \`$branch\`. Before merging: update README.md (lede, What stands out, caveats), the datapackage.json description, version and view titles and annotations, MIN_VINTAGE in scripts/build.mjs, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"

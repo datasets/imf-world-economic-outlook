@@ -1,0 +1,586 @@
+{
+  "name": "imf-world-economic-outlook",
+  "title": "GDP Growth, Inflation and Government Debt by Country",
+  "description": "Real GDP growth, inflation, government debt and budget deficits for nearly every country since 1980, with IMF forecasts to 2031. The IMF expects world government debt to pass 100% of GDP in 2030.",
+  "version": "2026-10",
+  "status": "monitored",
+  "keywords": [
+    "IMF World Economic Outlook",
+    "WEO database",
+    "GDP growth forecast by country",
+    "inflation forecast",
+    "government debt to GDP",
+    "public debt by country",
+    "budget deficit by country",
+    "unemployment rate by country",
+    "IMF forecasts"
+  ],
+  "licenses": [
+    {
+      "name": "IMF-Copyright-and-Usage",
+      "title": "IMF Copyright and Usage (Special Terms for Statistical Data)",
+      "path": "https://www.imf.org/en/About/copyright-and-terms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "International Monetary Fund, World Economic Outlook database (October 2026), via the IMF DataMapper API",
+      "path": "https://www.imf.org/external/datamapper/api/v1/"
+    },
+    {
+      "title": "International Monetary Fund, World Economic Outlook, DataMapper",
+      "path": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "resources": [
+    {
+      "path": "data/weo-by-country.csv",
+      "name": "weo-by-country",
+      "title": "Growth, inflation, government debt, budget balance and unemployment by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "IMF country code (ISO 3166-1 alpha-3 for almost all; KOS is Kosovo, WBG is West Bank and Gaza)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or economy name as the IMF labels it (e.g. 'Türkiye, Republic of')."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 1980 to 2031."
+          },
+          {
+            "name": "weo_vintage",
+            "type": "string",
+            "description": "IMF World Economic Outlook edition the row comes from, as YYYY-MM (2026-10 is the October 2026 edition). Every row carries the edition of the latest download."
+          },
+          {
+            "name": "is_forecast",
+            "type": "boolean",
+            "description": "true for years from the vintage year onward (2026 and later in the October 2026 edition), which are IMF staff projections. false for earlier years, which are historical data or IMF estimates; for some countries the IMF's own estimate period starts earlier (see README)."
+          },
+          {
+            "name": "gdp_growth",
+            "type": "number",
+            "description": "Real GDP growth, annual percent change (IMF indicator NGDP_RPCH). Blank where the IMF has no value."
+          },
+          {
+            "name": "inflation",
+            "type": "number",
+            "description": "Inflation rate, average consumer prices, annual percent change (PCPIPCH). Blank where the IMF has no value."
+          },
+          {
+            "name": "gov_debt",
+            "type": "number",
+            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Starts in 2001 for most countries. Blank where the IMF has no value."
+          },
+          {
+            "name": "gov_balance",
+            "type": "number",
+            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Starts in 2001 for most countries."
+          },
+          {
+            "name": "unemployment",
+            "type": "number",
+            "description": "Unemployment rate, percent of the labour force (LUR). The IMF gives it for only about 120 economies; blank elsewhere."
+          }
+        ],
+        "primaryKey": [
+          "iso3",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/weo-aggregates.csv",
+      "name": "weo-aggregates",
+      "title": "The same indicators for the IMF's country groups (world, advanced economies, regions) by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "IMF group code (WEOWORLD is the world)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Group name as the IMF labels it. The groups overlap (analytical groups and regions); do not add them up."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year, 1980 to 2031."
+          },
+          {
+            "name": "weo_vintage",
+            "type": "string",
+            "description": "IMF World Economic Outlook edition the row comes from, as YYYY-MM (2026-10 is the October 2026 edition). Every row carries the edition of the latest download."
+          },
+          {
+            "name": "is_forecast",
+            "type": "boolean",
+            "description": "true for years from the vintage year onward (2026 and later in the October 2026 edition), which are IMF staff projections. false for earlier years, which are historical data or IMF estimates; for some countries the IMF's own estimate period starts earlier (see README)."
+          },
+          {
+            "name": "gdp_growth",
+            "type": "number",
+            "description": "Real GDP growth, annual percent change (IMF indicator NGDP_RPCH). Blank where the IMF has no value."
+          },
+          {
+            "name": "inflation",
+            "type": "number",
+            "description": "Inflation rate, average consumer prices, annual percent change (PCPIPCH). Blank where the IMF has no value."
+          },
+          {
+            "name": "gov_debt",
+            "type": "number",
+            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Starts in 2001 for most countries. Blank where the IMF has no value."
+          },
+          {
+            "name": "gov_balance",
+            "type": "number",
+            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Starts in 2001 for most countries."
+          },
+          {
+            "name": "unemployment",
+            "type": "number",
+            "description": "Unemployment rate, percent of the labour force (LUR). The IMF gives it for only about 120 economies; blank elsewhere."
+          }
+        ],
+        "primaryKey": [
+          "code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-debt",
+      "title": "World government debt as a share of GDP since 2001",
+      "description": "Gross debt of all the world's governments, as a share of world GDP. It was 60% in 2007, 82% in 2019 and 97.5% in the pandemic year 2020. The IMF projects it passing 100% in 2030 and reaching 101.5% in 2031.",
+      "resourceName": "weo-aggregates",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            40,
+            110
+          ],
+          "label": "Government gross debt, % of GDP"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 100
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2001,
+                "v": 100,
+                "label": "100% of world GDP"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 4,
+            "dy": -6
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 2026
+              }
+            ],
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "gov_debt",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "gov_debt",
+            "stroke": "#111827",
+            "strokeDasharray": "4,4",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "gte": 2025
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2020,
+                "v": 97.5,
+                "label": "2020: 97.5%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": -6,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2031,
+                "v": 101.5,
+                "label": "2031: 101.5%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 46,
+                "label": "IMF forecasts"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "world-growth",
+      "title": "World economic growth since 1980",
+      "description": "Annual growth in real world GDP. The world economy has grown every year since 1980 except two: 2009 (-0.4%) and 2020 (-2.7%). The IMF forecasts 3.1% for 2026 and between 3.1% and 3.4% a year through 2031.",
+      "resourceName": "weo-aggregates",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            -4,
+            8
+          ],
+          "label": "Real GDP growth, % a year"
+        },
+        "marks": [
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 2026
+              }
+            ],
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "gdp_growth",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false,
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "gdp_growth",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "gdp_growth",
+            "stroke": "#111827",
+            "strokeDasharray": "4,4",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "gte": 2025
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2009,
+                "v": -0.4,
+                "label": "2009: -0.4%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": 16,
+            "dx": 0,
+            "textAnchor": "middle"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2020,
+                "v": -2.7,
+                "label": "2020: -2.7%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": 4,
+            "dx": 8,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 7.5,
+                "label": "IMF forecasts"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "world-inflation",
+      "title": "World inflation since 2000",
+      "description": "Average consumer-price inflation across the world economy. It ran at 3% to 4% for most of the 2010s, reached 8.7% in 2022 and was 4.1% in 2025. The IMF expects 4.7% in 2026, easing to 3.1% by 2031.",
+      "resourceName": "weo-aggregates",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "tickFormat": "d",
+          "domain": [
+            2000,
+            2031
+          ]
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            10
+          ],
+          "label": "Inflation, % a year"
+        },
+        "marks": [
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 2026
+              }
+            ],
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "inflation",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "lte": 2025
+              },
+              {
+                "field": "year",
+                "gte": 2000
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "inflation",
+            "stroke": "#111827",
+            "strokeDasharray": "4,4",
+            "filter": [
+              {
+                "field": "code",
+                "eq": "WEOWORLD"
+              },
+              {
+                "field": "year",
+                "gte": 2025
+              },
+              {
+                "field": "year",
+                "gte": 2000
+              }
+            ],
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2022,
+                "v": 8.7,
+                "label": "2022: 8.7%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "dx": 0,
+            "textAnchor": "middle"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 4.7,
+                "label": "2026: 4.7%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -12,
+            "dx": -4,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2026,
+                "v": 9.6,
+                "label": "IMF forecasts"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6
+          }
+        ]
+      }
+    }
+  ]
+}

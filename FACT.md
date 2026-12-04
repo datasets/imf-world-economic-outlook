@@ -8,6 +8,7 @@ All from the IMF DataMapper API, WEO October 2026 (retrieved 2026-12-04, archive
 - Real GDP growth 2026 below zero in 14 economies (Kuwait -16.7, Iraq -16.0, Qatar -15.6, Bahrain -11.3, Iran -7.6); 2027 below zero: Bolivia, Equatorial Guinea, Haiti.
 - World growth negative only in 2009 (-0.4) and 2020 (-2.7) since 1980; forecasts 2026-2031 between 3.1 and 3.4.
 - World inflation: 2022 8.7, 2025 4.1, 2026 4.7, 2031 3.1; 2010-2019 values between 2.7 and 4.9; 2026 inflation above 10 in 23 of 191 economies; Venezuela 467.9.
+- World inflation 8.7 in 2022 is the highest since 1996 (9.5 in 1996; every year 1997-2021 is below 8.7).
 - Row counts: 9,386 country rows (197 economies), 1,618 aggregate rows (32 groups), years 1980-2031.
 
 Recompute (run in the dataset root; Node 18+, no dependencies):

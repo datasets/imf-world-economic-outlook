@@ -1,7 +1,7 @@
 {
   "name": "imf-world-economic-outlook",
   "title": "GDP Growth, Inflation and Government Debt by Country",
-  "description": "Real GDP growth, inflation, government debt and budget deficits for nearly every country since 1980, with IMF forecasts to 2031. The IMF expects world government debt to pass 100% of GDP in 2030.",
+  "description": "The IMF expects the world's government debt to pass 100% of GDP in 2030, up from 60% in 2007. Growth, inflation, government debt and budget balances for nearly every country since 1980, with IMF forecasts to 2031.",
   "version": "2026-10",
   "status": "monitored",
   "keywords": [
@@ -172,7 +172,7 @@
   "views": [
     {
       "name": "world-debt",
-      "title": "World government debt as a share of GDP since 2001",
+      "title": "World government debt is heading past 100% of GDP",
       "description": "Gross debt of all the world's governments, as a share of world GDP. It was 60% in 2007, 82% in 2019 and 97.5% in the pandemic year 2020. The IMF projects it passing 100% in 2030 and reaching 101.5% in 2031.",
       "resourceName": "weo-aggregates",
       "specType": "plot",
@@ -324,7 +324,7 @@
     },
     {
       "name": "world-growth",
-      "title": "World economic growth since 1980",
+      "title": "The world economy has shrunk in only two years since 1980",
       "description": "Annual growth in real world GDP. The world economy has grown every year since 1980 except two: 2009 (-0.4%) and 2020 (-2.7%). The IMF forecasts 3.1% for 2026 and between 3.1% and 3.4% a year through 2031.",
       "resourceName": "weo-aggregates",
       "specType": "plot",
@@ -457,7 +457,7 @@
     },
     {
       "name": "world-inflation",
-      "title": "World inflation since 2000",
+      "title": "World inflation peaked at 8.7% in 2022 and is easing",
       "description": "Average consumer-price inflation across the world economy. It ran at 3% to 4% for most of the 2010s, reached 8.7% in 2022 and was 4.1% in 2025. The IMF expects 4.7% in 2026, easing to 3.1% by 2031.",
       "resourceName": "weo-aggregates",
       "specType": "plot",

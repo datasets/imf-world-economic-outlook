@@ -457,7 +457,7 @@
     },
     {
       "name": "world-inflation",
-      "title": "World inflation peaked at 8.7% in 2022 and is easing",
+      "title": "World inflation hit 8.7% in 2022, the highest since 1996, and has since roughly halved",
       "description": "Average consumer-price inflation across the world economy. It ran at 3% to 4% for most of the 2010s, reached 8.7% in 2022 and was 4.1% in 2025. The IMF expects 4.7% in 2026, easing to 3.1% by 2031.",
       "resourceName": "weo-aggregates",
       "specType": "plot",

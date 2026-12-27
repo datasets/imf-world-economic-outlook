@@ -20,8 +20,8 @@ Two CSV files, one row per entity and year, 1980 to 2031. Every row carries `weo
 |---|---|---|
 | `gdp_growth` | NGDP_RPCH | real GDP, annual percent change |
 | `inflation` | PCPIPCH | average consumer prices, annual percent change |
-| `gov_debt` | GGXWDG_NGDP | general government gross debt, % of GDP (from 2001 for most) |
-| `gov_balance` | GGXCNL_NGDP | general government net lending (+) or borrowing (-), % of GDP (from 2001 for most); negative is a deficit |
+| `gov_debt` | GGXWDG_NGDP | general government gross debt, % of GDP (start year varies: 163 of 194 economies have it by 2000) |
+| `gov_balance` | GGXCNL_NGDP | general government net lending (+) or borrowing (-), % of GDP (start year varies: 173 of 197 economies have it by 2000); negative is a deficit |
 | `unemployment` | LUR | % of labour force; only about 120 economies |
 
 A blank means the IMF gives no value. `is_forecast` is true for years from the vintage year (2026 on in the 2026-10 edition).
@@ -31,7 +31,7 @@ A blank means the IMF gives no value. `is_forecast` is true for years from the v
 - **Forecasts are projections.** They are IMF staff views as of October 2026 and change with every edition (April and October).
 - **`is_forecast` is a simple year rule.** The IMF's database also marks, country by country, where its estimates start; the DataMapper API does not expose that. For some countries (those with delayed reporting or in conflict) years before 2026 are IMF estimates rather than reported data.
 - **Revisions rewrite history.** Each edition revises past years, so a refresh can change old values. The files hold only the latest edition.
-- **Debt and deficit coverage is thinner** before 2001 (blank), and some economies have no debt or balance series. The Republic of the Congo shows debt of 0 from 1989 to 1999 and 145% of GDP in 2000; read those zeros as no figure.
+- **Debt and deficit coverage is thinner in early years.** 48 economies have a debt figure for 1990, 163 for 2000 and 186 for 2005, and three have none at all. The world debt figure starts in 2001. The Republic of the Congo shows debt of 0 from 1989 to 1999 and 145% of GDP in 2000; read those zeros as no figure.
 - **Group totals are the IMF's weighted aggregates**, not sums of the countries here. The IMF's group labels are kept as given (code `WE` is labelled "Latin America and the Caribbean").
 
 ## Source and licence

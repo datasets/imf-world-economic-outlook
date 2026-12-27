@@ -84,12 +84,12 @@
           {
             "name": "gov_debt",
             "type": "number",
-            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Starts in 2001 for most countries. Blank where the IMF has no value."
+            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Start year varies; most economies have it by 2000, the world total from 2001. Blank where the IMF has no value."
           },
           {
             "name": "gov_balance",
             "type": "number",
-            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Starts in 2001 for most countries."
+            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Start year varies; most economies have it by 2000."
           },
           {
             "name": "unemployment",
@@ -149,12 +149,12 @@
           {
             "name": "gov_debt",
             "type": "number",
-            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Starts in 2001 for most countries. Blank where the IMF has no value."
+            "description": "General government gross debt, percent of GDP (GGXWDG_NGDP). Start year varies; most economies have it by 2000, the world total from 2001. Blank where the IMF has no value."
           },
           {
             "name": "gov_balance",
             "type": "number",
-            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Starts in 2001 for most countries."
+            "description": "General government net lending (+) or borrowing (-), percent of GDP (GGXCNL_NGDP): the overall budget balance, negative in deficit. Start year varies; most economies have it by 2000."
           },
           {
             "name": "unemployment",
